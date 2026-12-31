@@ -1,25 +1,26 @@
 <!DOCTYPE html>
 <html lang="zh-HK"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 新手到老手</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
 <style>
 :root{--bg:#0f1220;--card:#1a1f35;--ac:#7c9cff;--ok:#3ecf8e;--bad:#ff6b6b;--tx:#e8ebf7;--mu:#9aa3c0}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans HK",sans-serif;background:var(--bg);color:var(--tx);line-height:1.7}
 header{padding:20px;text-align:center}h1{margin:0;font-size:1.6rem}
 .bar{height:10px;background:#2a3050;border-radius:9px;max-width:700px;margin:12px auto;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ok));width:0;transition:.4s}
-nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:0 10px}
-nav button{background:var(--card);color:var(--tx);border:1px solid #2f3760;border-radius:20px;padding:6px 12px;cursor:pointer}
-nav button.on{background:var(--ac);color:#000}nav button.done::after{content:" ✓";color:var(--ok)}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 10px}
+nav button{background:var(--card);color:var(--tx);border:1px solid #2f3760;border-radius:20px;padding:10px 14px;min-height:44px;cursor:pointer;font-size:.95rem}
+nav button.on{background:var(--ac);color:#000}nav button.done::after{content:" ✓";color:var(--ok)}nav button.on.done::after{color:#063b22;font-weight:700}
 main{max-width:760px;margin:16px auto;padding:0 14px 40px}
 .card{background:var(--card);border-radius:14px;padding:20px;margin-bottom:14px}
 h2{margin-top:0;color:var(--ac)}.mu{color:var(--mu)}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cmp div{padding:12px;border-radius:10px;font-size:.92rem}
 .b{background:#3a1f2a}.g{background:#1d3a2e}
 .q{margin:14px 0}.q p{font-weight:600}
-.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px;border-radius:8px;border:1px solid #2f3760;background:#141830;color:var(--tx);cursor:pointer}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:12px 14px;min-height:44px;border-radius:8px;border:1px solid #2f3760;background:#141830;color:var(--tx);cursor:pointer;font-size:.95rem}
 .opt.r{border-color:var(--ok);background:#163828}.opt.w{border-color:var(--bad);background:#3a1a1f}
 .ex{font-size:.9rem;color:var(--mu);display:none}.ex.s{display:block}
-.next{background:var(--ac);color:#000;border:0;padding:10px 18px;border-radius:8px;font-weight:700;cursor:pointer}
+.next{background:var(--ac);color:#000;border:0;padding:12px 20px;min-height:44px;border-radius:8px;font-weight:700;cursor:pointer;font-size:.95rem}
 code{background:#0b0e1a;padding:2px 6px;border-radius:5px}
 @media(max-width:560px){.cmp{grid-template-columns:1fr}}
 </style></head><body>
@@ -66,7 +67,7 @@ q:[["RAG 主要解決咩問題？",["速度","AI 唔知你嘅私人/最新資料
 <p class="mu">🎓 完成全部測驗就畢業！</p>`,
 q:[["想慳額度，邊個做法最啱？",["一個對話傾晒所有嘢","新任務開新對話，指令一次講清","每句加多啲客套","不停叫佢重寫"],1,"短 context = 少 token。"],
 ["以下邊樣唔應該貼俾 AI？",["公開新聞","自己寫嘅文章","銀行密碼","食譜"],2,"敏感資料永遠唔好貼。"]]}];
-let S={a:{}},cur=0;try{S=JSON.parse(localStorage.getItem("aiT"))||S}catch(e){}
+let S={a:{},p:{}},cur=0;try{const d=JSON.parse(localStorage.getItem("aiT"));if(d&&d.a)S={a:d.a,p:d.p||{}}}catch(e){}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go],[data-a]");if(!b||b.disabled)return;
 if(b.dataset.go!=null)go(+b.dataset.go);else{const[i,j,n]=b.dataset.a.split(",").map(Number);ans(i,j,n,b)}});
 const total=L.reduce((s,l)=>s+l.q.length,0);
@@ -78,12 +79,12 @@ function nav(){document.getElementById("nav").innerHTML=L.map((l,i)=>{const done
 return`<button class="${i==cur?"on":""} ${done?"done":""}" data-go="${i}">${l.t}</button>`}).join("")}
 function go(i){cur=i;const l=L[i];
 document.getElementById("main").innerHTML=`<div class="card"><h2>${l.t} <span class="mu" style="font-size:.8rem">· ${l.lv}</span></h2>${l.body}</div>
-<div class="card"><h2>📝 小測驗</h2>${l.q.map((q,j)=>{const k=i+"-"+j,a=k in S.a;
-return`<div class="q"><p>${q[0]}</p>${q[1].map((o,n)=>`<button class="opt ${a?(n==q[2]?"r":""):""}" ${a?"disabled":""} data-a="${i},${j},${n}">${o}</button>`).join("")}<div class="ex ${a?"s":""}">💡 ${q[3]}</div></div>`}).join("")}
+<div class="card"><h2>📝 小測驗</h2>${l.q.map((q,j)=>{const k=i+"-"+j,a=k in S.a,pk=S.p[k];
+return`<div class="q"><p>${q[0]}</p>${q[1].map((o,n)=>`<button class="opt ${a?(n==q[2]?"r":(n===pk?"w":"")):""}" ${a?"disabled":""} data-a="${i},${j},${n}">${o}</button>`).join("")}<div class="ex ${a?"s":""}">💡 ${q[3]}</div></div>`}).join("")}
 ${i<L.length-1?`<button class="next" data-go="${i+1}">下一課 →</button>`:""}</div>`;nav();stats();scrollTo(0,0)}
-function ans(i,j,n,el){const q=L[i].q[j],box=el.parentNode;
+function ans(i,j,n,el){const q=L[i].q[j],box=el.parentNode,k=i+"-"+j;
 box.querySelectorAll(".opt").forEach((b,x)=>{b.disabled=true;if(x==q[2])b.classList.add("r")});
 if(n!=q[2])el.classList.add("w");box.querySelector(".ex").classList.add("s");
-S.a[i+"-"+j]=n==q[2];save();stats();nav()}
+S.a[k]=n==q[2];S.p[k]=n;save();stats();nav()}
 go(0);
 </script></body></html>
