@@ -1,13 +1,22 @@
 <!DOCTYPE html>
 <html lang="zh-HK"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 新手到老手</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+<meta name="theme-color" content="#0f1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AI 教程">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon.svg">
 <style>
 :root{--bg:#0f1220;--card:#1a1f35;--ac:#7c9cff;--ok:#3ecf8e;--bad:#ff6b6b;--tx:#e8ebf7;--mu:#9aa3c0}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans HK",sans-serif;background:var(--bg);color:var(--tx);line-height:1.7}
-header{padding:20px;text-align:center}h1{margin:0;font-size:1.6rem}
+header{padding:20px 14px 12px;text-align:center}h1{margin:0;font-size:1.6rem}
 .bar{height:10px;background:#2a3050;border-radius:9px;max-width:700px;margin:12px auto;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ok));width:0;transition:.4s}
+.tools{margin-top:8px}
+.reset{background:transparent;color:var(--mu);border:1px solid #2f3760;border-radius:20px;padding:8px 16px;min-height:44px;font-size:.9rem;cursor:pointer}
+.reset.warn{color:#fff;border-color:var(--bad);background:#3a1a1f;font-weight:700}
 nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 10px}
 nav button{background:var(--card);color:var(--tx);border:1px solid #2f3760;border-radius:20px;padding:10px 14px;min-height:44px;cursor:pointer;font-size:.95rem}
 nav button.on{background:var(--ac);color:#000}nav button.done::after{content:" ✓";color:var(--ok)}nav button.on.done::after{color:#063b22;font-weight:700}
@@ -24,7 +33,7 @@ h2{margin-top:0;color:var(--ac)}.mu{color:var(--mu)}
 code{background:#0b0e1a;padding:2px 6px;border-radius:5px}
 @media(max-width:560px){.cmp{grid-template-columns:1fr}}
 </style></head><body>
-<header><h1>🤖 AI 新手到老手</h1><div class="mu" id="score"></div><div class="bar"><i id="pb"></i></div></header>
+<header><h1>🤖 AI 新手到老手</h1><div class="mu" id="score"></div><div class="bar"><i id="pb"></i></div><div class="tools"><button class="reset" id="resetBtn" type="button">↻ 重新測驗</button></div></header>
 <nav id="nav"></nav><main id="main"></main>
 <script>
 const L=[
@@ -87,4 +96,8 @@ box.querySelectorAll(".opt").forEach((b,x)=>{b.disabled=true;if(x==q[2])b.classL
 if(n!=q[2])el.classList.add("w");box.querySelector(".ex").classList.add("s");
 S.a[k]=n==q[2];S.p[k]=n;save();stats();nav()}
 go(0);
+const rb=document.getElementById("resetBtn");let rt=null;
+rb.addEventListener("click",()=>{if(!rb.classList.contains("warn")){rb.classList.add("warn");rb.textContent="確定清零？（再撳一次）";clearTimeout(rt);rt=setTimeout(()=>{rb.classList.remove("warn");rb.textContent="↻ 重新測驗"},4000);return}
+clearTimeout(rt);rb.classList.remove("warn");rb.textContent="↻ 重新測驗";S={a:{},p:{}};try{localStorage.removeItem("aiT")}catch(e){}go(0)});
+if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(()=>{})}
 </script></body></html>
